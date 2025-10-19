@@ -12,6 +12,8 @@ import { VariableTrackerRegister } from './tracker';
 import { VariableViewPanel } from './panel';
 import { VariableTypeFactory } from './variable/variableTypeFactory';
 
+import { VSCodeConnector } from './mcp/vscodeConnect';
+
 // process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = "0";
 
 
@@ -26,6 +28,10 @@ export function activate(context: vscode.ExtensionContext) {
 	// Register a variable tracker:
 	console.log("context", context);
 	context.subscriptions.push(VariableTrackerRegister.register(context));
+
+	// Start srever for MCP
+	const connection = new VSCodeConnector("localhost", 5678);
+	connection.start();
 
 	// Register a variable tracker
 	// context.subscriptions.push(
